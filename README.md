@@ -21,7 +21,7 @@ Copy [the consumer workflow](examples/consumer-workflow.yml) or call the composi
 
 Pin the action to a reviewed full commit SHA before enforcing in production. In a matrix use a unique artifact name per invocation. The example checks out the **PR base SHA** into `.eval-control` for policy and baseline, so a normal PR edit to the candidate policy cannot silently lower the bar. Keep dependency installation, model credentials, and infrastructure in the caller, not this action.
 
-This repository is private. External consumers require access under [Settings → Actions → General → Access](https://docs.github.com/en/actions/how-tos/reuse-automations/share-across-private-repositories). Scope it to the authorized repositories/account; GitHub warns that external collaborators in consumer repositories may see workflow logs. Alternatively vendor `action.yml` and `gate.py` and use a local action. The artifact step targets GitHub.com and uses [upload-artifact v4](https://github.com/actions/upload-artifact); do not assume it works on GitHub Enterprise Server.
+This repository is private. External consumers require access under [Settings → Actions → General → Access](https://docs.github.com/en/actions/how-tos/reuse-automations/share-across-private-repositories). Scope it to the authorized repositories/account; GitHub warns that external collaborators in consumer repositories may see workflow logs. Alternatively vendor `action.yml` and `gate.py` and use a local action. The artifact step targets GitHub.com and uses [upload-artifact v6](https://github.com/actions/upload-artifact); do not assume it works on GitHub Enterprise Server. Self-hosted runners also need Node 24 action support.
 
 ### Metric contract
 
