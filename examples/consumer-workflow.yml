@@ -1,0 +1,31 @@
+# Copy to .github/workflows/evaluate.yml in the consumer repository.
+name: Evaluate candidate
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  evaluation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch baseline and policy from the PR base commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: .eval-control
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # Install your evaluator's pinned dependencies here if needed.
+      - name: Run evaluation action
+        uses: epiharmaai/eval-actions-kit@main # In production, pin a reviewed full commit SHA.
+        with:
+          evaluator: eval/evaluate.py
+          baseline: .eval-control/eval/baseline.json
+          policy: .eval-control/eval/policy.json
+          artifact-name: pr-eval

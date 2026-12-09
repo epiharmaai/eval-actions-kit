@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "dataset": "rag-lab-fixture-v1",
+  "rules": {
+    "all.grounded": {"direction": "higher", "min_n": 18, "limit": 1, "max_regression": 0},
+    "distributed.grounded": {"direction": "higher", "min_n": 6, "limit": 1, "max_regression": 0},
+    "guardrail.grounded": {"direction": "higher", "min_n": 4, "limit": 1, "max_regression": 0},
+    "all.invalid_trajectory_rate": {"direction": "lower", "min_n": 18, "limit": 0},
+    "all.mean_search_calls": {"direction": "lower", "min_n": 18, "max_regression": 0}
+  }
+}

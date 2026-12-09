@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "dataset": "rag-lab-fixture-v1",
+  "metrics": {
+    "all.grounded": {
+      "value": 1.0,
+      "n": 18
+    },
+    "distributed.grounded": {
+      "value": 1.0,
+      "n": 6
+    },
+    "guardrail.grounded": {
+      "value": 1.0,
+      "n": 4
+    },
+    "all.invalid_trajectory_rate": {
+      "value": 0.0,
+      "n": 18
+    },
+    "all.mean_search_calls": {
+      "value": 1.5555555555555556,
+      "n": 18
+    }
+  }
+}

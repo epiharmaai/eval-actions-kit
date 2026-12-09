@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "dataset": "demo-qa-v1",
+  "rules": {
+    "direct.exact": {"direction": "higher", "min_n": 2, "limit": 1, "max_regression": 0},
+    "multi.exact": {"direction": "higher", "min_n": 2, "limit": 0.75, "max_regression": 0.05},
+    "guard.false_accept": {"direction": "lower", "min_n": 2, "limit": 0, "max_regression": 0}
+  }
+}
