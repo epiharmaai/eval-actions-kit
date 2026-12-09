@@ -1,0 +1,53 @@
+name: Evaluation action smoke test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - name: Baseline pass and report
+        id: baseline
+        uses: ./
+        with:
+          evaluator: examples/evaluate.py
+          baseline: examples/baseline.json
+          policy: examples/policy.json
+          artifact-name: baseline-pass
+      - name: Inject regression
+        id: regression
+        uses: ./
+        continue-on-error: true
+        env:
+          EXAMPLE_REGRESSION: '1'
+        with:
+          evaluator: examples/evaluate.py
+          baseline: examples/baseline.json
+          policy: examples/policy.json
+          artifact-name: regression-fail
+      - name: Assert failure was caught and both reports exist
+        env:
+          PASS: ${{ steps.baseline.outputs.passed }}
+          NEGATIVE: ${{ steps.regression.outcome }}
+          NEGATIVE_REPORT: ${{ steps.regression.outputs.report-dir }}
+          POSITIVE_REPORT: ${{ steps.baseline.outputs.report-dir }}
+        run: |
+          test "$PASS" = true
+          test "$NEGATIVE" = failure
+          python - "$POSITIVE_REPORT" "$NEGATIVE_REPORT" <<'PY'
+          from pathlib import Path
+          import json, sys
+          first, second = (Path(d) / 'gate.json' for d in sys.argv[1:])
+          assert json.loads(first.read_text())["passed"] is True
+          result = json.loads(second.read_text())
+          assert result["passed"] is False
+          assert {c["metric"] for c in result["checks"] if c["reasons"]} == {"multi.exact", "guard.false_accept"}
+          PY
